@@ -1,0 +1,26 @@
+@baseUrl = http://localhost:3000/api
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjliN2FlZTgzLTNiZmMtNGYyYi04MGU5LTZhMGE4MWJkMzU3ZCIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc4MDE1Njg3OSwiZXhwIjoxNzgwMjQzMjc5fQ.nTE0CoXapJ8l7qabGd7d-Zdt3MPaGjs4rQMkRfzVqJU
+
+### 1. Login (Para obtener token)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@test.com",
+  "password": "123456"
+}
+
+### 2. Listar Productos (Protegido)
+GET {{baseUrl}}/products
+Authorization: Bearer {{token}}
+
+### 3. Crear Pedido (Transaccional)
+POST {{baseUrl}}/orders
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "items": [
+    { "productId": 1, "quantity": 1 }
+  ]
+}
